@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dr. Coulibaly Kpinna Tiekoura</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f8ff;--bg2:#eef3fb;--bg3:#ffffff;
+  --accent:#0066cc;--accent2:#00a8e8;--accent3:#00bfa5;
+  --text:#1a2340;--muted:#5a6a85;--border:#d0daf0;
+  --card:#ffffff;--shadow:0 2px 12px rgba(0,100,200,.07);
+}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7;font-size:15px;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 2rem;box-shadow:0 1px 8px rgba(0,80,180,.06);}
+nav ul{display:flex;list-style:none;max-width:1100px;margin:0 auto;flex-wrap:wrap;}
+nav li a{display:block;padding:.85rem .9rem;font-size:13px;color:var(--muted);letter-spacing:.3px;transition:color .2s;font-weight:500;}
+nav li a:hover{color:var(--accent);text-decoration:none;}
+
+section{padding:5rem 2rem;}
+.container{max-width:1000px;margin:0 auto;}
+.sec-title{font-size:1.55rem;font-weight:700;color:var(--text);margin-bottom:.4rem;}
+.sec-line{width:48px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:2px;margin-bottom:2.5rem;}
+
+/* HERO */
+#hero{background:linear-gradient(135deg,#e8f0fe 0%,#f0f9ff 50%,#e0f7f4 100%);padding:5rem 2rem;border-bottom:1px solid var(--border);}
+.hero-inner{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center;max-width:1000px;margin:0 auto;}
+.hero-photo-wrap{display:flex;flex-direction:column;align-items:center;gap:.8rem;}
+.photo-circle{width:140px;height:140px;border-radius:50%;border:3px solid var(--accent2);background:#dbeeff;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative;flex-shrink:0;}
+.photo-circle img{width:100%;height:100%;object-fit:cover;display:none;}
+.photo-initials{font-size:2.4rem;font-weight:800;color:var(--accent);letter-spacing:-1px;}
+.photo-hint{font-size:11px;color:var(--muted);text-align:center;max-width:120px;}
+.upload-btn{font-size:11px;background:var(--accent);color:#fff;border:none;border-radius:20px;padding:.3rem .9rem;cursor:pointer;}
+.upload-btn:hover{background:#0052a3;}
+#photo-input{display:none;}
+.badge{display:inline-block;background:rgba(0,102,204,.1);color:var(--accent);border:1px solid rgba(0,102,204,.25);border-radius:30px;padding:.35rem 1rem;font-size:12px;letter-spacing:.5px;margin-bottom:1rem;font-weight:600;}
+.hero-name{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.1;color:var(--text);margin-bottom:.5rem;}
+.hero-name span{color:var(--accent);}
+.hero-sub{font-size:1rem;color:var(--muted);margin-bottom:.9rem;font-weight:500;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem;}
+.tag{background:rgba(0,102,204,.08);color:var(--accent);border:1px solid rgba(0,102,204,.2);border-radius:20px;padding:.25rem .85rem;font-size:12px;font-weight:500;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{padding:.65rem 1.4rem;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;display:inline-block;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#0052a3;text-decoration:none;color:#fff;}
+.btn-outline{border:1.5px solid var(--accent);color:var(--accent);background:#fff;}
+.btn-outline:hover{background:var(--accent);color:#fff;text-decoration:none;}
+.hero-social{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;}
+.social-badge{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--border);border-radius:8px;padding:.5rem .9rem;font-size:12px;color:var(--muted);font-weight:500;box-shadow:var(--shadow);}
+.social-badge:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
+.dot-g{width:7px;height:7px;border-radius:50%;background:var(--accent3);}
+.dot-b{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+
+/* ABOUT */
+#about{background:var(--bg3);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.about-text p{margin-bottom:.9rem;color:var(--muted);}
+.about-text strong{color:var(--text);}
+.info-list{display:flex;flex-direction:column;gap:.7rem;}
+.info-item{display:flex;align-items:center;gap:.8rem;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;}
+.info-icon{width:34px;height:34px;border-radius:8px;background:rgba(0,102,204,.1);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.info-label{font-size:11px;color:var(--muted);display:block;}
+.info-value{font-size:13px;color:var(--text);font-weight:600;}
+.distinction{background:linear-gradient(135deg,rgba(0,102,204,.07),rgba(0,191,165,.06));border:1px solid rgba(0,102,204,.2);border-radius:12px;padding:1.2rem 1.5rem;margin-top:1.2rem;}
+.distinction-title{font-size:11px;color:var(--accent3);letter-spacing:.8px;font-weight:700;margin-bottom:.3rem;}
+.distinction-text{font-size:13px;color:var(--text);font-weight:700;}
+
+/* QUALITIES */
+#qualities{background:var(--bg2);}
+.qual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;}
+.qual-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;}
+.qual-card:hover{transform:translateY(-3px);border-color:var(--accent2);}
+.qual-icon{font-size:1.8rem;margin-bottom:.5rem;}
+.qual-name{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.3rem;}
+.qual-desc{font-size:12px;color:var(--muted);}
+
+/* SKILLS */
+#skills{background:var(--bg3);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem;}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;transition:border-color .2s,transform .2s;box-shadow:var(--shadow);}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.skill-icon{font-size:1.5rem;margin-bottom:.7rem;}
+.skill-title{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.6rem;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.stag{background:rgba(0,102,204,.07);color:var(--accent);border-radius:6px;padding:.2rem .6rem;font-size:11px;border:1px solid rgba(0,102,204,.15);font-weight:500;}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2);}
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent3),#d0daf0);}
+.titem{position:relative;margin-bottom:2rem;}
+.titem::before{content:'';position:absolute;left:-2.45rem;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg2);}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;box-shadow:var(--shadow);}
+.tcard:hover{border-color:var(--accent2);}
+.tperiod{font-size:11px;color:var(--accent3);letter-spacing:.5px;margin-bottom:.3rem;font-weight:700;}
+.ttitle{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.2rem;}
+.torg{font-size:13px;color:var(--accent);margin-bottom:.6rem;font-weight:500;}
+.tdesc{font-size:13px;color:var(--muted);line-height:1.8;}
+.tdesc li{margin-bottom:.3rem;margin-left:1.2rem;}
+
+/* EDUCATION */
+#education{background:var(--bg3);}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;position:relative;overflow:hidden;box-shadow:var(--shadow);}
+.edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent3));}
+.edu-year{font-size:11px;color:var(--accent3);letter-spacing:.5px;font-weight:700;margin-bottom:.4rem;}
+.edu-degree{font-size:.93rem;font-weight:700;color:var(--text);margin-bottom:.3rem;line-height:1.4;}
+.edu-school{font-size:12px;color:var(--accent);margin-bottom:.5rem;}
+.edu-mention{display:inline-block;background:rgba(0,191,165,.1);color:#007a6a;border:1px solid rgba(0,191,165,.3);border-radius:6px;padding:.2rem .7rem;font-size:11px;font-weight:600;}
+.certif-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem;}
+.certif{background:rgba(0,102,204,.07);color:var(--accent);border:1px solid rgba(0,102,204,.2);border-radius:8px;padding:.45rem 1rem;font-size:12px;font-weight:600;}
+
+/* INTERNATIONAL TRAINING */
+#training{background:var(--bg2);}
+.train-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem;}
+.train-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;box-shadow:var(--shadow);border-left:4px solid var(--accent2);transition:border-color .2s;}
+.train-card:hover{border-left-color:var(--accent3);}
+.train-location{display:flex;align-items:center;gap:.5rem;font-size:11px;color:var(--accent3);font-weight:700;letter-spacing:.5px;margin-bottom:.4rem;}
+.train-flag{font-size:1.1rem;}
+.train-title{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.3rem;line-height:1.4;}
+.train-date{font-size:11px;color:var(--muted);margin-bottom:.4rem;}
+.train-org{font-size:12px;color:var(--accent);}
+
+/* PUBLICATIONS */
+#publications{background:var(--bg3);}
+.pub-card{background:linear-gradient(135deg,rgba(0,102,204,.05),rgba(0,191,165,.04));border:1px solid rgba(0,102,204,.15);border-radius:16px;padding:2.5rem;text-align:center;box-shadow:var(--shadow);}
+.pub-icon{font-size:2.5rem;margin-bottom:.5rem;}
+.pub-desc{font-size:14px;color:var(--muted);line-height:1.9;max-width:620px;margin:0 auto 1.5rem;}
+.orcid-btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--accent);color:#fff;border-radius:10px;padding:.75rem 1.8rem;font-size:13px;font-weight:700;transition:all .2s;}
+.orcid-btn:hover{background:#0052a3;text-decoration:none;color:#fff;}
+
+/* ENGAGEMENT */
+#engagement{background:var(--bg2);}
+.eng-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.eng-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;font-size:13px;color:var(--muted);box-shadow:var(--shadow);}
+.eng-card strong{color:var(--text);display:block;margin-bottom:.4rem;font-size:.88rem;}
+.lang-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.5rem;}
+.lang{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.5rem 1rem;font-size:13px;font-weight:600;color:var(--text);box-shadow:var(--shadow);}
+
+/* CONTACT */
+#contact{background:var(--bg3);}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;display:flex;align-items:center;gap:.9rem;box-shadow:var(--shadow);transition:border-color .2s;}
+.contact-card:hover{border-color:var(--accent);}
+.contact-icon{width:40px;height:40px;border-radius:10px;background:rgba(0,102,204,.08);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.contact-label{font-size:11px;color:var(--muted);}
+.contact-val{font-size:13px;color:var(--text);font-weight:600;}
+
+footer{background:#1a2340;color:#8892a4;text-align:center;padding:2rem;font-size:12px;}
+footer span{color:var(--accent2);}
+
+@media(max-width:700px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;}
+  .hero-social{justify-content:center;}
+  .hero-btns{justify-content:center;}
+  .about-grid{grid-template-columns:1fr;}
+  .hero-photo-wrap{margin:0 auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <ul>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#qualities">Qualités</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#education">Formation</a></li>
+    <li><a href="#training">Stages Intl.</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#engagement">Engagement</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-photo-wrap">
+      <div class="photo-circle" onclick="document.getElementById('photo-input').click()" title="Cliquer pour ajouter une photo">
+        <img id="profile-img" src="" alt="Photo de profil"/>
+        <span class="photo-initials" id="initials-text">CKT</span>
+      </div>
+      <button class="upload-btn" onclick="document.getElementById('photo-input').click()">📷 Ajouter photo</button>
+      <p class="photo-hint">Cliquez pour uploader votre photo</p>
+      <input type="file" id="photo-input" accept="image/*"/>
+    </div>
+    <div>
+      <div class="badge">🎓 Maître de Conférences · ESATIC · Abidjan, RCI</div>
+      <h1 class="hero-name">Dr. <span>Coulibaly</span><br>Kpinna Tiekoura</h1>
+      <p class="hero-sub">Expert en Systèmes d'Information · Intelligence Artificielle · Cybersécurité</p>
+      <div class="hero-tags">
+        <span class="tag">IA & Big Data</span>
+        <span class="tag">Cybersécurité</span>
+        <span class="tag">Gouvernance SI</span>
+        <span class="tag">Transformation Digitale</span>
+        <span class="tag">Recherche Académique</span>
+        <span class="tag">Genre & Autonomisation</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#contact">Me contacter</a>
+        <a class="btn btn-outline" href="#experience">Mon parcours</a>
+      </div>
+      <div class="hero-social">
+        <a class="social-badge" href="https://www.linkedin.com/in/dr-tiekoura-coulibaly-9117133b/" target="_blank"><div class="dot-b"></div>LinkedIn</a>
+        <a class="social-badge" href="https://orcid.org/0009-0002-0665-8551" target="_blank"><div class="dot-g"></div>ORCID</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about">
+  <div class="container">
+    <p class="sec-title">À propos</p>
+    <div class="sec-line"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Docteur en Informatique (IA & Bases de données) et <strong>Directeur des Systèmes d'Information</strong>, je possède une expertise confirmée en gouvernance numérique, cybersécurité et gestion de projets stratégiques dans le secteur public et académique.</p>
+        <p>Mon expérience pluridisciplinaire couvre les domaines des <strong>Technologies de l'Information et de la Communication</strong>, de l'<strong>Intelligence Artificielle</strong>, de l'éducation, de la formation, du marketing, du genre et de l'autonomisation des femmes.</p>
+        <p>Riche de plusieurs années d'expériences, j'ai eu l'honneur de prendre part à de nombreux projets d'envergure nationale et internationale, ce qui me donne une vision transversale de l'écosystème numérique.</p>
+        <div class="distinction">
+          <div class="distinction-title">🏅 DISTINCTION NATIONALE</div>
+          <div class="distinction-text">Officier dans l'Ordre du Mérite de la Fonction Publique · Côte d'Ivoire</div>
+        </div>
+      </div>
+      <div>
+        <div class="info-list">
+          <div class="info-item"><div class="info-icon">📍</div><div><span class="info-label">Localisation</span><span class="info-value">Abidjan, Côte d'Ivoire</span></div></div>
+          <div class="info-item"><div class="info-icon">🎂</div><div><span class="info-label">Date de naissance</span><span class="info-value">5 janvier 1977 · Korhogo</span></div></div>
+          <div class="info-item"><div class="info-icon">🌍</div><div><span class="info-label">Nationalité</span><span class="info-value">Ivoirienne</span></div></div>
+          <div class="info-item"><div class="info-icon">🏛️</div><div><span class="info-label">Institutions</span><span class="info-value">ESATIC · Ministère de la Femme</span></div></div>
+          <div class="info-item"><div class="info-icon">📬</div><div><span class="info-label">Adresse</span><span class="info-value">18 BP 1501 Abidjan 18, RCI</span></div></div>
+          <div class="info-item"><div class="info-icon">🎯</div><div><span class="info-label">Centres d'intérêt</span><span class="info-value">Voyage · Lecture · Arts martiaux</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITÉS -->
+<section id="qualities">
+  <div class="container">
+    <p class="sec-title">Qualités personnelles</p>
+    <div class="sec-line"></div>
+    <div class="qual-grid">
+      <div class="qual-card"><div class="qual-icon">🎯</div><div class="qual-name">Rigueur</div><div class="qual-desc">Précision et exigence dans chaque mission et projet conduit.</div></div>
+      <div class="qual-card"><div class="qual-icon">🔄</div><div class="qual-name">Adaptabilité</div><div class="qual-desc">Capacité à évoluer dans des environnements variés et complexes.</div></div>
+      <div class="qual-card"><div class="qual-icon">🤝</div><div class="qual-name">Esprit d'équipe</div><div class="qual-desc">Leadership collaboratif et animation efficace d'équipes pluridisciplinaires.</div></div>
+      <div class="qual-card"><div class="qual-icon">⚡</div><div class="qual-name">Résistance à la pression</div><div class="qual-desc">Capacité avérée à travailler sous pression et à respecter les délais.</div></div>
+      <div class="qual-card"><div class="qual-icon">💡</div><div class="qual-name">Créativité</div><div class="qual-desc">Fort esprit d'innovation et de résolution de problèmes complexes.</div></div>
+      <div class="qual-card"><div class="qual-icon">🔍</div><div class="qual-name">Sens de l'analyse</div><div class="qual-desc">Approche analytique et structurée face aux défis stratégiques.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="skills">
+  <div class="container">
+    <p class="sec-title">Compétences clés</p>
+    <div class="sec-line"></div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">🤖</div><div class="skill-title">Intelligence Artificielle & Big Data</div><div class="skill-tags"><span class="stag">IA</span><span class="stag">Machine Learning</span><span class="stag">Big Data</span><span class="stag">Data Science</span><span class="stag">Data Viz</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🔐</div><div class="skill-title">Cybersécurité & Réseaux</div><div class="skill-tags"><span class="stag">Sécurité SI</span><span class="stag">Cybercriminalité</span><span class="stag">Réseaux</span><span class="stag">Télécoms</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-title">Bases de données & BI</div><div class="skill-tags"><span class="stag">SGBD</span><span class="stag">Business Intelligence</span><span class="stag">Web sémantique</span><span class="stag">IoT</span></div></div>
+      <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-title">Gouvernance & Transformation Digitale</div><div class="skill-tags"><span class="stag">Gouvernance SI</span><span class="stag">SDI</span><span class="stag">Audit IT</span><span class="stag">ITIL 4</span><span class="stag">Protection données</span></div></div>
+      <div class="skill-card"><div class="skill-icon">📊</div><div class="skill-title">Gestion de projets IT</div><div class="skill-tags"><span class="stag">PMP</span><span class="stag">Conduite de projet</span><span class="stag">Budget genre</span><span class="stag">Bailleurs intl.</span></div></div>
+      <div class="skill-card"><div class="skill-icon">📐</div><div class="skill-title">Sciences & Ingénierie</div><div class="skill-tags"><span class="stag">Mathématiques</span><span class="stag">Génie logiciel</span><span class="stag">Management qualité</span><span class="stag">Économie</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPÉRIENCE PROFESSIONNELLE -->
+<section id="experience">
+  <div class="container">
+    <p class="sec-title">Expérience professionnelle</p>
+    <div class="sec-line"></div>
+    <div class="timeline">
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">DÉC. 2018 – PRÉSENT</div>
+          <div class="ttitle">Directeur des Systèmes d'Information</div>
+          <div class="torg">Ministère de la Femme, de la Famille et de l'Enfant – Abidjan</div>
+          <div class="tdesc"><ul>
+            <li>Conception et pilotage de la stratégie SI du ministère</li>
+            <li>Mise en place de solutions de cybersécurité et digitalisation des services publics</li>
+            <li>Gestion de projets IT (infrastructure, software) et négociation avec bailleurs internationaux</li>
+            <li>Membre de comités interministériels : PSNDEA, OGP, CI-VISA International, CAIDP</li>
+            <li>Collecte, stockage, traitement et diffusion de l'information institutionnelle</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">FÉVR. 2018 – PRÉSENT</div>
+          <div class="ttitle">Enseignant-Chercheur · Maître de Conférences en Informatique</div>
+          <div class="torg">ESATIC – École Supérieure Africaine des TIC, Abidjan</div>
+          <div class="tdesc"><ul>
+            <li>Enseignement : IA, bases de données, cybersécurité, génie logiciel, web sémantique</li>
+            <li>Encadrement de travaux de recherche & publication d'articles scientifiques</li>
+            <li>Organisation de colloques nationaux et internationaux · Reviewer international</li>
+            <li>Chercheur associé à l'UMRI-MSN – INPHB Yamoussoukro (depuis déc. 2024)</li>
+            <li>Président de jury du BTS – 2024 et 2025</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">2019 – PRÉSENT</div>
+          <div class="ttitle">Coordonnateur Pays Côte d'Ivoire – Projet 50MAWSP</div>
+          <div class="torg">CEDEAO – "50 Millions de Femmes Africaines ont la Parole"</div>
+          <div class="tdesc">Coordination du projet d'autonomisation socioéconomique des femmes (COMESA, CEDEAO, EAC / BAD) visant l'inclusion financière et numérique de 50 millions de femmes africaines.</div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">2020 – PRÉSENT</div>
+          <div class="ttitle">Membre du Comité National de Pilotage – Projet PSNDEA</div>
+          <div class="torg">Ministère de la Transition Numérique et de la Digitalisation</div>
+          <div class="tdesc">Coordination des activités du Projet de Solution Numérique pour le Désenclavement des Zones Rurales et l'e-Agriculture – <a href="https://psndea.ci/" target="_blank">psndea.ci</a></div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">2020 – PRÉSENT</div>
+          <div class="ttitle">Membre du Comité Technique – Open Government Partnership (OGP)</div>
+          <div class="torg">Ministère du Commerce et de l'Industrie – Abidjan</div>
+          <div class="tdesc">Promotion de la transparence dans la gestion des affaires publiques et renforcement de la responsabilisation et de l'implication citoyenne en Côte d'Ivoire.</div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">2018 – 2021</div>
+          <div class="ttitle">Directeur Académique</div>
+          <div class="torg">Université Polytechnique de Bingerville (UPB) – Abidjan</div>
+          <div class="tdesc">Direction et supervision académique et pédagogique de l'établissement universitaire.</div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">2019 – 2021</div>
+          <div class="ttitle">Membre du Comité de Suivi – Protocole d'Accord État CI / VISA International</div>
+          <div class="torg">Ministère de l'Économie et des Finances – Abidjan</div>
+          <div class="tdesc">Participation au suivi de la mise en œuvre du protocole d'accord entre l'État de Côte d'Ivoire et VISA International.</div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">2017 – 2020</div>
+          <div class="ttitle">Chef associé de l'Équipe de Recherche « Modélisation, IA & BD »</div>
+          <div class="torg">Laboratoire LARIT – INPHB, Yamoussoukro</div>
+          <div class="tdesc">Animation et coordination de l'équipe de recherche spécialisée en modélisation, intelligence artificielle et bases de données.</div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">2007 – 2017</div>
+          <div class="ttitle">Enseignant de Mathématiques au Secondaire</div>
+          <div class="torg">Ministère de l'Éducation Nationale – Abidjan</div>
+          <div class="tdesc">Enseignement des mathématiques dans l'enseignement secondaire public ivoirien pendant 10 ans.</div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tcard">
+          <div class="tperiod">2005 – 2009</div>
+          <div class="ttitle">Chef du Service Informatique</div>
+          <div class="torg">Groupe CABF – Abidjan</div>
+          <div class="tdesc">Gestion de la sécurité informatique, élaboration de solutions logicielles et matérielles, interconnexion des postes et veille technologique.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION ACADÉMIQUE -->
+<section id="education">
+  <div class="container">
+    <p class="sec-title">Formation académique</p>
+    <div class="sec-line"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2017</div>
+        <div class="edu-degree">Doctorat en Informatique · Option Base de Données & Intelligence Artificielle</div>
+        <div class="edu-school">INPHB – Institut National Polytechnique Houphouët Boigny, Yamoussoukro</div>
+        <span class="edu-mention">Très honorable + Félicitations du jury</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2014</div>
+        <div class="edu-degree">Master en Informatique · Option MIAGE (Méthodes Informatiques Appliquées à la Gestion et à l'Économie)</div>
+        <div class="edu-school">Université Nangui Abrogoa – UFR Sciences Fondamentales et Appliquées, Abidjan</div>
+        <span class="edu-mention">Mention Bien</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2009</div>
+        <div class="edu-degree">Master en Réseaux Informatiques & Télécommunications</div>
+        <div class="edu-school">Groupe IFPG (ISI-NTIC) – Abidjan</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2023</div>
+        <div class="edu-degree">Management de la Performance dans l'Administration Publique</div>
+        <div class="edu-school">MDE Business School – Abidjan / Canada</div>
+        <span class="edu-mention">Option Cadres Supérieurs (CSA)</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">1998</div>
+        <div class="edu-degree">Baccalauréat Série C</div>
+        <div class="edu-school">Lycée Félix Houphouët Boigny – Korhogo</div>
+      </div>
+    </div>
+    <div class="certif-row">
+      <span class="certif">✅ ITIL 4 Foundation</span>
+      <span class="certif">🔄 Certification PMP® en cours – PMI</span>
+      <span class="certif">📊 Budgétisation sensible au genre</span>
+      <span class="certif">🏅 Président de jury BTS 2024 & 2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATIONS & STAGES INTERNATIONAUX -->
+<section id="training">
+  <div class="container">
+    <p class="sec-title">Formations & Stages Internationaux</p>
+    <div class="sec-line"></div>
+    <div class="train-grid">
+
+      <div class="train-card">
+        <div class="train-location"><span class="train-flag">🇫🇷</span> PARIS – FRANCE</div>
+        <div class="train-title">Cybersécurité, Cybercriminalité, Lutte anti-blanchiment & Prévention du financement du terrorisme</div>
+        <div class="train-date">19 – 26 août 2023</div>
+        <div class="train-org">Formation professionnelle internationale</div>
+      </div>
+
+      <div class="train-card">
+        <div class="train-location"><span class="train-flag">🇹🇼</span> TAIPEI – TAÏWAN</div>
+        <div class="train-title">Stratégies et transformation numérique des PME</div>
+        <div class="train-date">5 – 24 novembre 2024</div>
+        <div class="train-org">Workshop international</div>
+      </div>
+
+      <div class="train-card">
+        <div class="train-location"><span class="train-flag">🇺🇸</span> NEW YORK & WASHINGTON DC – USA</div>
+        <div class="train-title">Assises de la Commission de la Condition de la Femme (CSW68) & Rencontre OIF sur les Conclusions CSW63</div>
+        <div class="train-date">2022 · 2023 · 2024</div>
+        <div class="train-org">Nations Unies · Organisation Internationale de la Francophonie</div>
+      </div>
+
+      <div class="train-card">
+        <div class="train-location"><span class="train-flag">🇸🇳</span> DAKAR – SÉNÉGAL</div>
+        <div class="train-title">Atelier Régional de Renforcement des Capacités sur l'Écosystème Digital – CCDG</div>
+        <div class="train-date">Novembre 2025</div>
+        <div class="train-org">CEDEAO</div>
+      </div>
+
+      <div class="train-card">
+        <div class="train-location"><span class="train-flag">🇸🇳</span> DAKAR – SÉNÉGAL</div>
+        <div class="train-title">Atelier de validation de la Stratégie & Plan d'Action Genre de la CEDEAO pour la Réduction des Risques de Catastrophes</div>
+        <div class="train-date">11 – 12 février 2020</div>
+        <div class="train-org">CEDEAO</div>
+      </div>
+
+      <div class="train-card">
+        <div class="train-location"><span class="train-flag">🇸🇳</span> DAKAR – SÉNÉGAL</div>
+        <div class="train-title">Évaluation nationale du système de statistiques de genre & Formation des Content Managers 50MAWSP</div>
+        <div class="train-date">26 – 28 nov 2019 · 26 – 27 juin 2019</div>
+        <div class="train-org">CEDEAO · Plateforme 50MAWSP</div>
+      </div>
+
+      <div class="train-card">
+        <div class="train-location"><span class="train-flag">🇨🇮</span> ABIDJAN – CÔTE D'IVOIRE</div>
+        <div class="train-title">Conception & Développement d'Applications pour les cas d'usage IoT (langages spécifiques & protocoles de communication)</div>
+        <div class="train-date">Novembre 2019</div>
+        <div class="train-org">ESATIC</div>
+      </div>
+
+      <div class="train-card">
+        <div class="train-location"><span class="train-flag">🇨🇮</span> ABIDJAN – CÔTE D'IVOIRE</div>
+        <div class="train-title">Cas d'usage & jeux de données · Analyse et visualisation des données · Techniques de publication des données ouvertes</div>
+        <div class="train-date">Avril – juillet 2020</div>
+        <div class="train-org">ENSEA Abidjan</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <p class="sec-title">Publications scientifiques</p>
+    <div class="sec-line"></div>
+    <div class="pub-card">
+      <div class="pub-icon">📚</div>
+      <p class="pub-desc">Auteur de <strong>plusieurs publications scientifiques</strong> dans des revues internationales à comité de lecture, ainsi que de communications présentées lors de conférences nationales et internationales. <strong>Reviewer</strong> pour plusieurs revues scientifiques internationales. Chef associé de l'équipe de recherche <em>« Modélisation, IA et Base de Données »</em> au laboratoire LARIT de l'INPHB, et chercheur associé à l'UMRI-MSN de l'INPHB depuis décembre 2024.</p>
+      <a class="orcid-btn" href="https://orcid.org/0009-0002-0665-8551" target="_blank">🔬 Consulter le profil ORCID complet</a>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT & VIE ASSOCIATIVE -->
+<section id="engagement">
+  <div class="container">
+    <p class="sec-title">Engagement & Vie associative</p>
+    <div class="sec-line"></div>
+    <div class="eng-grid">
+      <div class="eng-card"><strong>🖥️ Club des DSI de CI</strong>Membre actif du Club des Directeurs des Systèmes d'Information de Côte d'Ivoire.</div>
+      <div class="eng-card"><strong>🌐 ISOC-CI</strong>Membre de l'Internet Society – Section Côte d'Ivoire.</div>
+      <div class="eng-card"><strong>📚 UNEMCI</strong>Membre de l'Union Nationale des Enseignants Musulmans de Côte d'Ivoire.</div>
+      <div class="eng-card"><strong>🕌 Commissariat du Hadj</strong>Membre du Commissariat du Hadj en Côte d'Ivoire.</div>
+      <div class="eng-card"><strong>⛓️ Africa Blockchain Lab</strong>Co-fondateur du Club Africa Blockchain Lab – promotion de la blockchain en Afrique.</div>
+      <div class="eng-card"><strong>🏛️ Grand Jury MFFE</strong>Membre du Grand Jury des Prix Nationaux d'Excellence du Ministère de la Femme (2019–2024).</div>
+    </div>
+    <div style="margin-top:2rem;">
+      <p style="font-size:.88rem;color:var(--muted);margin-bottom:.8rem;font-weight:600;">🌐 Langues maîtrisées</p>
+      <div class="lang-row">
+        <div class="lang">🇫🇷 Français</div>
+        <div class="lang">🇬🇧 Anglais</div>
+        <div class="lang">🇩🇪 Allemand</div>
+        <div class="lang">🇸🇦 Arabe</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="sec-title">Contact</p>
+    <div class="sec-line"></div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:tiekoura77@yahoo.fr">
+        <div class="contact-icon">✉️</div>
+        <div><div class="contact-label">Email</div><div class="contact-val">tiekoura77@yahoo.fr</div></div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-icon">📱</div>
+        <div><div class="contact-label">Mobile 1</div><div class="contact-val">+225 07 57 27 26 47</div></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📱</div>
+        <div><div class="contact-label">Mobile 2</div><div class="contact-val">+225 01 02 53 63 53</div></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">☎️</div>
+        <div><div class="contact-label">Fixe</div><div class="contact-val">27 22 20 47 18</div></div>
+      </div>
+      <a class="contact-card" href="https://www.linkedin.com/in/dr-tiekoura-coulibaly-9117133b/" target="_blank">
+        <div class="contact-icon">💼</div>
+        <div><div class="contact-label">LinkedIn</div><div class="contact-val">Dr. Tiekoura Coulibaly</div></div>
+      </a>
+      <a class="contact-card" href="https://orcid.org/0009-0002-0665-8551" target="_blank">
+        <div class="contact-icon">🔬</div>
+        <div><div class="contact-label">ORCID</div><div class="contact-val">0009-0002-0665-8551</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 · <span>Dr. Coulibaly Kpinna Tiekoura</span> · Maître de Conférences en Informatique · Abidjan, Côte d'Ivoire</p>
+</footer>
+
+<script>
+const inp = document.getElementById('photo-input');
+const img = document.getElementById('profile-img');
+const initials = document.getElementById('initials-text');
+inp.addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    initials.style.display = 'none';
+  };
+  r.readAsDataURL(f);
+});
+</script>
+
+</body>
+</html>
